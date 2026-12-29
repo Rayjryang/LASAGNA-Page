@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Unified and Controllable Framework for Layered Image Generation with Visual Effects</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍝</text></svg>">
+  <title>LASAGNA · A Unified and Controllable Framework for Layered Image Generation with Visual Effects</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="./resources/lasagna-favicon.png">
+  <link rel="apple-touch-icon" href="./resources/lasagna-icon.png">
 
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -27,9 +28,84 @@
 
   <style>
       
+      .project-header .hero-body {
+          padding-top: 1.25rem;
+      }
+
+      .project-brand {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: .12em;
+          margin-bottom: 1.15rem;
+          font: 700 clamp(2.45rem, 10.5vw, 4rem)/1 "Helvetica Neue", Arial, sans-serif;
+          color: #101c2b;
+          letter-spacing: -.012em;
+          font-kerning: none;
+      }
+
+      .project-brand img {
+          width: 1.42em;
+          height: 1.42em;
+      }
+
+      .project-brand span::after {
+          content: "";
+          display: block;
+          height: .05em;
+          margin: .075em .04em 0;
+          background: linear-gradient(to right,
+              #778492 0 23.5%, transparent 23.5% 25.5%,
+              #ffb660 25.5% 49%, transparent 49% 51%,
+              #b493f9 51% 74.5%, transparent 74.5% 76.5%,
+              #4cd0d2 76.5% 100%);
+      }
+
       .title.is-1.publication-title {
           font-size: clamp(2rem, 8vw, 2.75rem);
           text-wrap: balance;
+      }
+
+      .project-demo {
+          width: 80%;
+          aspect-ratio: 16 / 9;
+      }
+
+      @media (max-width: 768px) {
+          .project-header .hero-body {
+              padding: .25rem 1rem .75rem;
+          }
+
+          .project-header .project-brand {
+              margin-bottom: .75rem;
+          }
+
+          .project-header .title.is-1.publication-title {
+              font-size: clamp(1.38rem, 6vw, 1.9rem);
+              margin-bottom: 1rem;
+          }
+
+          .project-header .publication-authors {
+              text-wrap: balance;
+          }
+
+          .project-header .publication-authors .author-block {
+              font-size: 1rem;
+              vertical-align: top;
+          }
+
+          .project-header .equal-contribution-advising-note {
+              font-size: .85rem;
+          }
+
+          .project-header .publication-links .button {
+              font-size: .86rem;
+              padding-inline: clamp(.58rem, 3vw, .8rem);
+          }
+
+          .project-demo {
+              width: 100%;
+          }
       }
 
       .references {
@@ -254,11 +330,15 @@ function toggleResearchLinks() {
 }
 </script>
 
-<section class="hero">
+<section class="hero project-header">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
+          <div class="project-brand">
+            <img src="./resources/lasagna-icon.png" width="256" height="256" alt="">
+            <span>LASAGNA</span>
+          </div>
           <h1 class="title is-1 publication-title">A Unified and Controllable Framework for Layered Image Generation with Visual Effects</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
@@ -347,8 +427,9 @@ function toggleResearchLinks() {
   <div class="container">
     <div class="hero-body">
       <!-- <center><h2 class="title is-3">Video Demo</h2></center> -->
-        <center><video controls autoplay muted loop playsinline style="width: 80%; max-width: 80%;">
-          <source src="./resources/0121.mp4" type="video/mp4">
+        <center><video controls autoplay muted loop playsinline poster="./resources/lasagna-cover-v3.jpg"
+                       class="project-demo" aria-label="LASAGNA demonstration with music">
+          <source src="./resources/0121.mp4?v=3" type="video/mp4">
           Your browser does not support the video tag.
         </video></center>
     </div>
